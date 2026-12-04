@@ -15,7 +15,7 @@ extensions = ['sphinx.ext.autodoc',
               'sphinx.ext.coverage',
               'sphinx_copybutton',
               'sphinx_marimo',
-              'sphinx_hoverxref',
+              'hoverxref.extension',
               'sphinx_last_updated_by_git']
 
 show_authors = False
