@@ -2,5 +2,4 @@ sphinx
 sphinx_rtd_theme
 sphinx-copybutton
 sphinx-marimo
-sphinx-hoverxref
 sphinx-last-updated-by-git
