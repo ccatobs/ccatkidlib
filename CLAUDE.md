@@ -6,6 +6,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `ccatkidlib` is a Python library for data acquisition (DAQ) and analysis of kinetic inductance detectors (KIDs) at the CCAT Observatory using Xilinx ZCU111 RFSoC boards. It wraps the lower-level `primecam_readout` firmware/software stack via an OCS (Observatory Control System) agent.
 
+## Exploring the Codebase
+
+When exploring the codebase for context, **reference only the docstrings and function headers** (type hints, signatures, and their descriptions). These provide sufficient API surface information to understand behavior and relationships between modules. If that is insufficient, reference the Sphinx documentation for further context. Read the actual code implementation only when absolutely necessary for a specific task—e.g., to identify a bug, understand implementation details not captured in the docstring, or verify edge cases not documented.
+
+**Writing Documentation:** When writing or updating documentation, examples, or docstrings, always consult the actual function/method docstrings to ensure correct arguments and behavior. Never invent or guess arguments—extract them directly from the method signatures and docstrings in the source code.
+
+The `ccatkidlib/scripts/` directory can be ignored unless explicitly mentioned in the task or required for context.
+
+## Planning Tasks
+
+When planning a task via EnterPlanMode, **plans must be detailed enough to execute without further exploration** by agents unless absolutely necessary. If there is a gap in the plan that requires additional exploration (e.g., "need to find where X is defined" or "determine which files need changes"), the plan must resolve that gap before moving to implementation. Exploration should happen during planning, not during execution. This ensures agents can proceed autonomously without context-switching back to planning.
+
 ## Installation
 
 ```bash
@@ -21,6 +33,32 @@ pip install -r requirements.txt
 make html
 # Output: docs/_build/html/index.html
 ```
+
+After editing any `.rst` files in `docs/source/`, rebuild the HTML output with `make html` to verify changes render correctly.
+
+### Sphinx Documentation (.rst) Conventions
+
+When editing documentation files in `docs/source/`:
+
+**Formatting and Consistency:**
+- Use double backticks ` ``code`` ` for: code identifiers, filenames, environment variables (e.g., ` ``system_config.yaml`` `, ` ``CCATKIDLIB_SYSTEM_CONFIG`` `), and exception class names (e.g., ` ``FileNotFoundError`` `)
+- Use italics `*text*` for package/library names (e.g., `*Polars*`, `*ccatkidlib*`)
+- Use bold `**text**` for emphasis on key terms or configuration document types (e.g., `**system** configuration`)
+- Maintain consistent formatting across the same type of reference (e.g., all config files in monospace, not mixed between italics and monospace)
+
+**LaTeX Math:**
+- Use `:math:\`expression\`` for inline LaTeX expressions, never `$...$` (e.g., `:math:`S_{21}`` instead of `$S_{21}$`)
+- Always use raw strings (`r"""..."""`) in docstrings containing backslash LaTeX (e.g., `:math:\`\arctan\``, `:math:\`\pi\``)
+
+**Lists and Structure:**
+- RST lists require blank lines before and after the list block to render correctly
+- Use numbered lists for priority/ordered steps, bullets for unordered items
+
+**Cross-References and Links:**
+- Use `:ref:`label\`` for internal cross-references to labeled sections (define labels with `.. _section_label:`)
+- Use `:doc:\`path <label>\`` for links to other documentation pages
+- Use `.. seealso::` blocks to list related documentation pages
+- Link external tools/repositories with `\`text <url>\`` syntax
 
 There is no test suite.
 
@@ -75,10 +113,10 @@ Network (network.py)        — a full array: list of Detector objects for one d
 - `ccatkidlib/analysis/utils/multiprocess.py` — ProcessPoolExecutor helpers for per-tone parallelism
 - `ccatkidlib/analysis/fit/fit.py` — resonator model fitting (lmfit-based)
 - `ccatkidlib/analysis/routines/` — higher-level analysis routines (tuning, flagging, properties)
-- `ccatkidlib/scripts/live_plot/` — live detector monitoring plots
 
 ## Key Conventions
 
+- **`R` object instantiation:** When instantiating an `R` control object, the standard variable name is `RC` (e.g., `RC = R(cfg_path="...")` or `RC = R()`). This applies to examples, documentation, and scripts.
 - **Drone IDs** always take the form `"board_id.drone_id"` (e.g., `"1.2"`, `"2.4"`).
 - **Config files** are YAML with Jinja2 templating; use `io.load_config()` to parse them. System configs contain two `---`-separated YAML documents (ext config + IO config).
 - **Column naming:** `{optional_prefix}_{data_name}_{zero_padded_tone}`. The number of zero-padding digits is set by `analysis_cfg["tones"]["max_tones"]`.
@@ -149,33 +187,6 @@ Additional RST conventions used in docstrings:
 - `.. codeauthor:: Name <email>` — in module-level docstrings only
 - No `:class:`, `:func:`, `:meth:` cross-reference roles — use ` ``backticks`` ` for identifiers instead
 
-### Canonical Example
-
-```python
-def get_data_file(
-    com_to: str,
-    timestamp: str | int,
-    data_type: str,
-    data_dir: str = "**",
-    date: str = "**",
-    sess_id: str = "**",
-    root_data_dir: str = "/",
-) -> list[str]:
-    """Get a *ccatkidlib* data file based on provided path information.
-
-    Args:
-        com_to (str): |drone| that took the data. In form ``'Board.Drone'``
-        timestamp (str | int): Timestamp of data file
-        data_type (str): Type of data file. Should be one of ``'vna'``, ``'targ'``, ``'timestream'``
-        data_dir (str, optional): Directory where data is stored. Defaults to wildcard ``'**'``
-        date (str, optional): Date data was taken. Defaults to wildcard ``'**'``
-        sess_id (str, optional): *ccatkidlib* session ID. Defaults to wildcard ``'**'``
-        root_data_dir (str, optional): Root directory where data is stored. Defaults to ``'/'``
-    Returns:
-        list[str]: Path of found data file. Returns ``'invalid/path'`` if data file not found.
-    """
-```
-
 ### Analysis Library Notes
 
 #### Analysis class types — `TYPE_CHECKING` guards
@@ -221,9 +232,3 @@ Python raises `SyntaxWarning: invalid escape sequence` for `\letter` in a normal
 string. Any docstring containing `:math:` with backslash LaTeX (`\arctan`, `\pi`,
 `\sqrt`, etc.) **must** use `r"""` not `"""`. The `:math:` raw-string note in
 §"Additional RST conventions" above applies to every such docstring without exception.
-
-#### `fit/kid_phase_fit/` — excluded from documentation
-
-`analysis/fit/kid_phase_fit/` contains ported Gao-thesis code with `import *`
-and backslash-continued function signatures. Do not add docstrings or annotations
-to `fit_single_det.py`, `phase_fit.py`, or `utils.py`.

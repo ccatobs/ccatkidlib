@@ -16,4 +16,5 @@ After installing the dependencies, see :doc:`installation` for instructions on i
 
    dependencies
    installation
+   troubleshooting
     
