@@ -384,7 +384,7 @@ class R:
         (Re)initialize RFSoC boards one at time
 
         Args:
-            kwargs. See below:
+            **kwargs:
             com_to (str | list[str], optional): List of drones. Drones are used to determine which boards to initialize. Defaults to drone list in IO configuration file
         """
         # TODO: Initialize boards in parallel?
@@ -428,7 +428,7 @@ class R:
         (Re)initialize drones
 
         Args:
-            kwargs. See below:
+            **kwargs:
             com_to (str | list[str], optional): List of drones to setup. Defaults to drone list in IO configuration file
             restart (bool, optional): Whether to restart already running drones. Defaults to value in IO configuration file
         """
@@ -549,7 +549,7 @@ class R:
         Args:
             NCLO (int | list[int] | None, optional): NCLO frequencies for each drone in MHz. Defaults to NCLOs in drone configuration files
 
-            kwargs. See below:
+            **kwargs:
             com_to (str | list[str], optional): List of drones. Defaults to drone list in IO configuration file
         Returns:
             list[float]: Set NCLOs
@@ -644,7 +644,7 @@ class R:
             drive (float | list[float] | None, optional): Drive attenuations for each drone in dB. Must be between 0 and 31.75. Defaults to drive attenuations in drone configuration files
             sense (float | list[float] | None, optional): Sense attenuations for each drone in dB. Must be between 0 and 31.75. Defaults to sense attenuations in drone configuration files
 
-            kwargs. See below:
+            **kwargs:
             com_to (str | list[str], optional): List of drones. Defaults to drone list in IO configuration file
         Returns:
             tuple[list[float], list[float]]: Current drive and sense attenuations
@@ -817,7 +817,7 @@ class R:
             temps (bool, optional): Whether to get RFSoC fabric and processor temperatures. Defaults to True
             ADC_rms (bool, optional): Whether to get root mean squared (RMS) power at ADCs. Defaults to True
 
-            kwargs. See below:
+            **kwargs:
             com_to (str | list[str], optional): List of drones. Defaults to drone list in IO configuration file
         Returns:
             tuple[list[float], tuple[list[float], list[float]], list[float]]: Storage space, temperatures, and RMS power at ADCs
@@ -849,7 +849,7 @@ class R:
         Get root mean squared (RMS) power at the analog-to-digital converters (ADCs)
 
         Args:
-            kwargs. See below:
+            **kwargs:
             com_to (str | list[str], optional): List of drones. Defaults to drone list in IO configuration file
         Returns:
             list[float]: ADC RMS values (sorted by drone)
@@ -913,7 +913,7 @@ class R:
         Check available storage space and clean drone directories on RFSoCs
 
         Args:
-            kwargs. See below:
+            **kwargs:
             com_to (str | list[str], optional): List of drones. Defaults to drone list in IO configuration file
             threshold (float): Storage space threshold after which to automatically clean directories on RFSoCs
             olderThanDaysAgo (int | str): Number of days old a file must be in order to be deleted by automatic cleaning
@@ -1014,7 +1014,7 @@ class R:
         Get fabric and processor temperatures of RFSoCs
 
         Args:
-            kwargs. See below:
+            **kwargs:
             com_to (str | list[str], optional): List of drones. Defaults to drone list in IO configuration file
         Returns:
             tuple[list[float], list[float]]: Processor and fabric temperatures of RFSoCs
@@ -1064,7 +1064,7 @@ class R:
             - Drive attenuations refer to attenuators on the digital-to-analog (DAC) side and sense attenuations refer to attenuators on the analog-to-digital (ADC) side
 
         Args:
-            kwargs. See below:
+            **kwargs:
             com_to (str | list[str], optional): List of drones. Defaults to drone list in IO configuration file
         Returns:
             tuple[list[float], list[float]]: Current drive and sense attenuations
@@ -1166,7 +1166,7 @@ class R:
             - If a single sweep_steps value is specified, it will be used for all drones.
 
         Args:
-            kwargs. See below:
+            **kwargs:
             com_to (str | list[str], optional): List of drones. Defaults to drone list in IO configuration file
             write_comb (bool, optional): Whether to write a new VNA comb. Defaults to True
             sweep_steps (int | list[int], optional): Number of steps each tone should take during sweep. Defaults to value in drone configuration files
@@ -1270,7 +1270,7 @@ class R:
             - If a single sweep_steps or chan_bw value is specified, it will be used for all drones.
 
         Args:
-            kwargs. See below:
+            **kwargs:
             com_to (str | list[str], optional): List of drones. Defaults to drone list in IO configuration file
             chan_bw (float | list[float], optional): Bandwidth of sweep around each tone in MHz. Defaults to value in drone configuration files
             sweep_steps (int | list[int], optional): Number of steps each tone should take during sweep. Defaults to value in drone configuration files
@@ -1369,7 +1369,7 @@ class R:
         Args:
             t_sec (float): Length of timestream in seconds
 
-            kwargs. See below:
+            **kwargs:
             com_to (str | list[str], optional): List of drones. Defaults to drone list in IO configuration file
             g3 (bool, optional): Whether to save timestream data as g3 files. Defaults to value in IO configuration file
             save_data (bool, optional): Whether to save data to ``ccatkidlib`` data directory. Defaults to value in IO configuration file
@@ -1732,7 +1732,7 @@ class R:
         Write a custom set of radio frequency tones (comb)
 
         Args:
-            kwargs. See below:
+            **kwargs:
             com_to (str | list[str], optional): List of drones. Defaults to drone list in IO configuration file
 
             tone_freqs (list[list[float]]: optional): Frequencies at which to place tones in Hz
@@ -1836,7 +1836,7 @@ class R:
         Args:
             new_sweep (bool, optional): Whether to take a new VNA sweep. Defaults to True
 
-            kwargs. See below:
+            **kwargs:
             com_to (str | list[str], optional): List of drones. Defaults to drone list in IO configuration file
             sweep_steps (int | list[int], optional): Number of steps each tone should take during sweep. Defaults to value in drone configuration files
             write_targ_comb (bool, optional): Whether to write target comb using found detector frequencies. Defaults to True
@@ -2121,7 +2121,7 @@ class R:
         Args:
             new_sweep (bool, optional): Whether to take a new target sweep. Defaults to True
 
-            kwargs. See below:
+            **kwargs:
             com_to (str | list[str], optional): List of drones. Defaults to drone list in IO configuration file
             chan_bw (float | list[float], optional): Bandwidth of sweep around each tone in MHz. Defaults to value in drone configuration files
             sweep_steps (int | list[int], optional): Number of steps each tone should take during sweep. Defaults to value in drone configuration files

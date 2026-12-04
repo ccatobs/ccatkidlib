@@ -1,0 +1,5 @@
+{
+  "enabledPlugins": {
+    "sphinx@anthropic-plugin-directory": true
+  }
+}
