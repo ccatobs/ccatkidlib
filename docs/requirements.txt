@@ -4,4 +4,3 @@ sphinx-copybutton
 sphinx-marimo
 sphinx-hoverxref
 sphinx-last-updated-by-git
-sphnix-lint
