@@ -12,7 +12,11 @@ author = 'Darshan Patel'
 extensions = ['sphinx.ext.autodoc', 
               'sphinx.ext.apidoc', 
               'sphinx.ext.napoleon',
-              'sphinx.ext.coverage']
+              'sphinx.ext.coverage',
+              'sphinx_copybutton',
+              'sphinx_marimo',
+              'sphinx_hoverxref',
+              'sphinx_last_updated_by_git']
 
 show_authors = False
 templates_path = ['_templates']
@@ -59,6 +63,3 @@ html_theme_options = {
     'includehidden': True,
     'titles_only': False,
 }
-
-# Enable copy button on code blocks
-extensions.append('sphinx_copybutton')
