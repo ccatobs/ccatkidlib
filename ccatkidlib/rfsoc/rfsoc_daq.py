@@ -109,8 +109,6 @@ class R:
 
         # Load config files and setup logging
         # -----------------------------------
-        # Current date in yyyy/mm/dd
-        self.curr_date = time.strftime("%Y%m%d", time.gmtime())
 
         # Create a global timestamp used for file naming and pairing
         self.timestamp = str(time.time()).split(".")[0]
@@ -122,7 +120,7 @@ class R:
         # Can use measurement information (sess_id, name, desc) from previous control object
         # ----------------------------------------------------------------------------------
         sess_id = None
-        curr_date = None
+        self.curr_date = time.strftime("%Y%m%d", time.gmtime()) # Current date in yyyy/mm/dd
         self.measurement_name = self.io_cfg["name"]
         self.measurement_desc = self.io_cfg["desc"]
         for key, value in kwargs.items():
@@ -133,7 +131,7 @@ class R:
             elif key == "measurement_desc":
                 self.measurement_desc = value
             elif key == "curr_date":
-                curr_date = value
+                self.curr_date = value
 
         # Create session id from first ten digits of current time
         new_measurement = (
